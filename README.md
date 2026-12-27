@@ -4,7 +4,7 @@
 
 - **Project name:** CloudWise
 - **Name:** `[YOUR FULL NAME]`
-- **University roll number:** `[YOUR ROLL NUMBER]`
+- **University roll number:** `2500321540163`
 - **Problem chosen:** Problem 2 — CloudWise (A service-model and cost advisor)
 - **Summary (15 words or fewer):** Recommends cloud service and deployment models, simulates elastic scaling, and compares ABES Cloud costs.
 
@@ -172,9 +172,9 @@ Accepts `{ "description": "plain English workload description" }` and returns `{
 
 ## 7. Important links
 
-- **Live demo (frontend):** `[PASTE VERCEL URL HERE]`
-- **Health endpoint:** `[PASTE VERCEL URL]/health`
-- **Public GitHub repository:** `[PASTE GITHUB REPO URL HERE]`
+- **Live demo (frontend):** https://cloudwise-virid.vercel.app
+- **Health endpoint:** https://cloudwise-virid.vercel.app/health
+- **Public GitHub repository:** https://github.com/satvikawasthi54-lab/cloudwise
 - **Demo video (2–3 min, unlisted):** `[PASTE YOUTUBE / DRIVE URL HERE]`
 
 ---
