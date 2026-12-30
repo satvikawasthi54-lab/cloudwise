@@ -127,26 +127,25 @@ export function ScenarioDashboard({ initialWorkload }: ScenarioDashboardProps) {
   return (
     <div className="space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="cw-card px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             Service-Model &amp; Cost Advisor
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-            Model your startup&apos;s 24-hour traffic curve on the{" "}
-            <strong className="text-slate-800">ABES Cloud</strong> rate card.
-            Get an instant IaaS/PaaS/SaaS &amp; deployment recommendation,
-            elasticity SLA simulation, optimal mixed plan, and break-even chart.
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5 max-w-2xl">
+            Compare IaaS, PaaS, SaaS, and on-premise costs on the{" "}
+            <strong className="text-slate-800">ABES Cloud</strong> rate card and
+            simulate 24-hour elastic scaling.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => exportScenarioPdf(estimate)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
           >
-            <FileDown className="w-4 h-4 text-blue-600" />
+            <FileDown className="w-4 h-4 text-slate-600" />
             Export PDF
           </button>
 
@@ -154,7 +153,7 @@ export function ScenarioDashboard({ initialWorkload }: ScenarioDashboardProps) {
             type="button"
             onClick={handleSaveScenario}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold shadow-sm shadow-blue-600/20 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
           >
             {saving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -163,6 +162,68 @@ export function ScenarioDashboard({ initialWorkload }: ScenarioDashboardProps) {
             )}
             Save Scenario
           </button>
+        </div>
+      </div>
+
+      {/* Quick Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="cw-card px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500">
+            Recommended
+          </div>
+          <div className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
+            {estimate.recommendation.deploymentModel}{" "}
+            {estimate.recommendation.serviceModel}
+          </div>
+          <div className="text-[11px] text-slate-500">
+            Rules {estimate.recommendation.serviceRuleId} ·{" "}
+            {estimate.recommendation.deploymentRuleId}
+          </div>
+        </div>
+
+        <div className="cw-card px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500">
+            Lowest Monthly Cost
+          </div>
+          <div className="text-base sm:text-lg font-bold font-mono text-emerald-700 mt-0.5">
+            {formatInr(estimate.cheapestOption.totalMonthlyInr)}
+            <span className="text-xs font-sans font-normal text-slate-500">
+              /mo
+            </span>
+          </div>
+          <div className="text-[11px] text-slate-500 truncate">
+            {estimate.cheapestOption.shortLabel}
+          </div>
+        </div>
+
+        <div className="cw-card px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500">
+            Peak-Provision Waste
+          </div>
+          <div className="text-base sm:text-lg font-bold font-mono text-amber-700 mt-0.5">
+            {estimate.elasticity.overProvisioningWastePct.toFixed(1)}%
+          </div>
+          <div className="text-[11px] text-slate-500">
+            Saves {formatInr(estimate.elasticity.moneySavedMonthlyInr)}/mo
+          </div>
+        </div>
+
+        <div className="cw-card px-4 py-3">
+          <div className="text-[11px] font-medium text-slate-500">
+            SLA Breach Hours
+          </div>
+          <div
+            className={`text-base sm:text-lg font-bold font-mono mt-0.5 ${
+              estimate.elasticity.slaBreachCount > 0
+                ? "text-rose-600"
+                : "text-emerald-700"
+            }`}
+          >
+            {estimate.elasticity.slaBreachCount} / 24h
+          </div>
+          <div className="text-[11px] text-slate-500">
+            With {estimate.paramsUsed.scaleUpDelayHours}h scale-up delay
+          </div>
         </div>
       </div>
 
@@ -212,12 +273,12 @@ export function ScenarioDashboard({ initialWorkload }: ScenarioDashboardProps) {
       )}
 
       {/* Main 2-Column Workspace */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-4 xl:sticky xl:top-20 space-y-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div className="xl:col-span-4 xl:sticky xl:top-20 space-y-4">
           <WorkloadForm workload={workload} onChange={setWorkload} />
 
           {/* Saved Scenarios Quick Panel */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+          <section className="cw-card p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Database className="w-4 h-4 text-slate-600" />

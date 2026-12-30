@@ -24,20 +24,20 @@ const DEPLOYMENT_COLORS: Record<string, string> = {
 
 export function RecommendationCard({ recommendation }: RecommendationCardProps) {
   return (
-    <section className="rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/40 p-5 shadow-sm">
+    <section className="cw-card border-t-4 border-t-blue-600 p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
             Recommendation Engine
           </p>
-          <h2 className="text-lg font-bold text-slate-900 mt-0.5">
+          <h2 className="text-base font-semibold text-slate-900 mt-0.5">
             Recommended Cloud Strategy
           </h2>
         </div>
 
         <Link
           href="/how-we-decide"
-          className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-white border border-blue-200 rounded-lg px-2.5 py-1.5 transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900 bg-slate-50 hover:bg-blue-50 border border-slate-200 rounded-md px-2.5 py-1 transition-colors"
         >
           How we decide
           <ArrowRight className="w-3.5 h-3.5" />
@@ -46,20 +46,20 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
 
       {/* Prominent Service + Deployment Model Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-        <div className="rounded-xl bg-white border border-slate-200 p-4 shadow-xs">
+        <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
               <Layers className="w-3.5 h-3.5 text-blue-600" />
               Service Model
             </span>
             <Link
               href="/how-we-decide#service-rules"
-              className="text-[11px] font-mono font-semibold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200"
+              className="text-[11px] font-mono font-semibold text-blue-700 bg-white px-1.5 py-0.5 rounded border border-slate-200"
             >
               {recommendation.serviceRuleId}
             </Link>
           </div>
-          <div className="text-2xl font-bold text-slate-900 mt-1.5 tracking-tight">
+          <div className="text-2xl font-bold text-slate-900 mt-1 tracking-tight">
             {recommendation.serviceModel}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -67,25 +67,25 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
           </p>
         </div>
 
-        <div className="rounded-xl bg-white border border-slate-200 p-4 shadow-xs">
+        <div className="rounded-lg bg-slate-50 border border-slate-200 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-              <Compass className="w-3.5 h-3.5 text-indigo-600" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+              <Compass className="w-3.5 h-3.5 text-slate-700" />
               Deployment Model
             </span>
             <Link
               href="/how-we-decide#deployment-rules"
-              className="text-[11px] font-mono font-semibold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200"
+              className="text-[11px] font-mono font-semibold text-slate-700 bg-white px-1.5 py-0.5 rounded border border-slate-200"
             >
               {recommendation.deploymentRuleId}
             </Link>
           </div>
-          <div className="flex items-center gap-2 mt-1.5">
+          <div className="flex items-center gap-2 mt-1">
             <span className="text-2xl font-bold text-slate-900 tracking-tight">
               {recommendation.deploymentModel}
             </span>
             <span
-              className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+              className={`text-[11px] font-medium px-2 py-0.5 rounded border ${
                 DEPLOYMENT_COLORS[recommendation.deploymentModel] ||
                 "bg-slate-100 text-slate-700 border-slate-200"
               }`}
@@ -100,7 +100,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
       </div>
 
       {/* Tailored Reasons */}
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 space-y-1.5">
         {recommendation.reasons.map((reason, idx) => (
           <div
             key={idx}
@@ -113,7 +113,7 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
       </div>
 
       {/* Trade-offs + tip */}
-      <div className="mt-4 pt-3 border-t border-blue-200/60 flex flex-col gap-2 text-xs text-slate-600">
+      <div className="mt-4 pt-3 border-t border-slate-200 flex flex-col gap-2 text-xs text-slate-600">
         {recommendation.tradeOffs.map((t, i) => (
           <div key={i} className="flex items-start gap-2">
             <AlertCircle className="w-3.5 h-3.5 text-amber-600 mt-0.5 shrink-0" />
@@ -122,8 +122,8 @@ export function RecommendationCard({ recommendation }: RecommendationCardProps) 
             </span>
           </div>
         ))}
-        <div className="flex items-start gap-2 text-blue-800 bg-blue-100/60 rounded-lg px-2.5 py-1.5">
-          <Info className="w-3.5 h-3.5 text-blue-700 mt-0.5 shrink-0" />
+        <div className="flex items-start gap-2 text-blue-800 bg-blue-50 border border-blue-100 rounded-md px-2.5 py-1.5">
+          <Info className="w-3.5 h-3.5 text-blue-600 mt-0.5 shrink-0" />
           <span>{recommendation.alternativeNote}</span>
         </div>
       </div>

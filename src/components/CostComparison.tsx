@@ -39,7 +39,7 @@ export function CostComparison({
   }));
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
+    <section className="cw-card p-5 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">

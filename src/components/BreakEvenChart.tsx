@@ -52,7 +52,7 @@ export function BreakEvenChart({ breakEven }: BreakEvenChartProps) {
   const breakEvenMonth = breakEven.breakEvenMonthsByOption[compareKey];
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+    <section className="cw-card p-5 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
@@ -70,8 +70,8 @@ export function BreakEvenChart({ breakEven }: BreakEvenChartProps) {
           </p>
         </div>
 
-        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200">
-          Bonus Feature
+        <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+          Bonus
         </span>
       </div>
 

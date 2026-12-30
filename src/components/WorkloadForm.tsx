@@ -116,16 +116,16 @@ export function WorkloadForm({ workload, onChange }: WorkloadFormProps) {
   return (
     <div className="space-y-5">
       {/* Optional AI Bonus: Plain-English Workload Autofill */}
-      <section className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/50 p-4 shadow-sm">
+      <section className="cw-card p-4">
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+            <Sparkles className="w-4 h-4 text-slate-600" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-slate-900">
-              Describe workload in plain English
+              Quick autofill from plain English
             </h2>
           </div>
-          <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
-            AI Bonus
+          <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+            Optional
           </span>
         </div>
 
@@ -135,7 +135,7 @@ export function WorkloadForm({ workload, onChange }: WorkloadFormProps) {
             onChange={(e) => setAiPrompt(e.target.value)}
             rows={2}
             placeholder="e.g., Campus food delivery app for 900 students peaking at 700 req/s during lunch and dinner, 250 GB storage..."
-            className="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+            className="w-full rounded-lg border border-slate-300 bg-slate-50/50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white resize-none"
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1">
@@ -144,7 +144,7 @@ export function WorkloadForm({ workload, onChange }: WorkloadFormProps) {
                   key={i}
                   type="button"
                   onClick={() => setAiPrompt(ex)}
-                  className="text-[11px] text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200/80 rounded-full px-2 py-0.5 transition-colors cursor-pointer"
+                  className="text-[11px] text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded px-2 py-0.5 transition-colors cursor-pointer"
                 >
                   Example {i + 1}
                 </button>
@@ -153,14 +153,14 @@ export function WorkloadForm({ workload, onChange }: WorkloadFormProps) {
             <button
               type="submit"
               disabled={aiLoading}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold px-3 py-1.5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 disabled:opacity-60 text-white text-xs font-medium px-3 py-1.5 transition-colors cursor-pointer"
             >
               {aiLoading ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
                 <Sparkles className="w-3.5 h-3.5" />
               )}
-              Autofill form
+              Autofill
             </button>
           </div>
         </form>
@@ -180,7 +180,7 @@ export function WorkloadForm({ workload, onChange }: WorkloadFormProps) {
       </section>
 
       {/* Main Workload Card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
+      <section className="cw-card p-5 space-y-5">
         <div>
           <h2 className="text-base font-semibold text-slate-900">
             1. Workload Profile

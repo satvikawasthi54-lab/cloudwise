@@ -20,7 +20,7 @@ interface MixedPlanCardProps {
 
 export function MixedPlanCard({ mixedPlan }: MixedPlanCardProps) {
   return (
-    <section className="rounded-2xl border border-emerald-200/90 bg-white p-5 shadow-sm space-y-4">
+    <section className="cw-card border-t-4 border-t-emerald-600 p-5 space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
@@ -33,8 +33,8 @@ export function MixedPlanCard({ mixedPlan }: MixedPlanCardProps) {
             Reserved IaaS for the steady base load + On-demand IaaS for peaks
           </p>
         </div>
-        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-          Bonus Feature
+        <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Bonus
         </span>
       </div>
 
